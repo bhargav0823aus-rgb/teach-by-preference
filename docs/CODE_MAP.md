@@ -1,4 +1,4 @@
-# Code map: Teach by Preference
+# Code map: Language Model Alignment Using DPO
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

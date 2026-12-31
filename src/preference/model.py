@@ -1,4 +1,4 @@
-"""A small GPT that writes one word piece at a time. I build it part by part in building-a-transformer-by-hand.
+"""A small GPT that writes one word piece at a time. I build it part by part in transformer-from-scratch.
 
 The part that matters here is the cache. It keeps what the model worked out about earlier words, so that adding one
 word costs one step and not a fresh read of the whole text. It can also be cut back, which speculative decoding needs.

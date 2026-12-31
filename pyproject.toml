@@ -1,5 +1,5 @@
 [project]
-name = "teach-by-preference"
+name = "language-model-alignment-using-dpo"
 version = "0.1.0"
 description = "DPO from scratch: change how a language model writes by showing it which of two texts is better"
 requires-python = ">=3.10"

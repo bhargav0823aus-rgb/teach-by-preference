@@ -1,4 +1,4 @@
-# Teach by Preference
+# Language Model Alignment Using DPO
 
 How do you teach a language model to write *better*? You cannot give it the right answer, because there is no single right answer. But you can show it two texts and say: **this one, not that one**.
 
