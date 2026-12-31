@@ -1,0 +1,320 @@
+{
+  "beginnings": 4000,
+  "pairs": 3582,
+  "average_cheerfulness_of_pairs": [
+    2.83,
+    -0.85
+  ],
+  "test_beginnings": 400,
+  "before": {
+    "cheerfulness": 0.9975,
+    "happy_words_not_on_the_list": 0.575,
+    "perplexity_for_the_base_model": 4.83,
+    "repeated": 0.0108,
+    "variety": 0.9034,
+    "stories_with_a_happy_word": 0.765,
+    "stories_with_a_sad_word": 0.355
+  },
+  "after": {
+    "5.0": {
+      "cheerfulness": 3.8725,
+      "happy_words_not_on_the_list": 0.6925,
+      "perplexity_for_the_base_model": 5.13,
+      "repeated": 0.011,
+      "variety": 0.8658,
+      "stories_with_a_happy_word": 0.985,
+      "stories_with_a_sad_word": 0.055,
+      "more_cheerful_than_before": 0.848,
+      "less_cheerful_than_before": 0.083,
+      "gain_of_the_better_texts": -1.1,
+      "gain_of_the_worse_texts": -14.8,
+      "path": [
+        {
+          "step": 0,
+          "cheerfulness": 0.9975,
+          "happy_words_not_on_the_list": 0.575,
+          "perplexity_for_the_base_model": 4.83,
+          "repeated": 0.0108,
+          "variety": 0.9034,
+          "stories_with_a_happy_word": 0.765,
+          "stories_with_a_sad_word": 0.355
+        },
+        {
+          "step": 89,
+          "cheerfulness": 2.325,
+          "happy_words_not_on_the_list": 0.79,
+          "perplexity_for_the_base_model": 4.9,
+          "repeated": 0.0104,
+          "variety": 0.8909,
+          "stories_with_a_happy_word": 0.92,
+          "stories_with_a_sad_word": 0.205
+        },
+        {
+          "step": 178,
+          "cheerfulness": 2.645,
+          "happy_words_not_on_the_list": 0.695,
+          "perplexity_for_the_base_model": 5.15,
+          "repeated": 0.012,
+          "variety": 0.8953,
+          "stories_with_a_happy_word": 0.905,
+          "stories_with_a_sad_word": 0.155
+        },
+        {
+          "step": 267,
+          "cheerfulness": 3.14,
+          "happy_words_not_on_the_list": 0.73,
+          "perplexity_for_the_base_model": 4.94,
+          "repeated": 0.0098,
+          "variety": 0.8855,
+          "stories_with_a_happy_word": 0.935,
+          "stories_with_a_sad_word": 0.05
+        },
+        {
+          "step": 356,
+          "cheerfulness": 3.555,
+          "happy_words_not_on_the_list": 0.705,
+          "perplexity_for_the_base_model": 5.01,
+          "repeated": 0.0142,
+          "variety": 0.8738,
+          "stories_with_a_happy_word": 0.965,
+          "stories_with_a_sad_word": 0.08
+        },
+        {
+          "step": 445,
+          "cheerfulness": 3.81,
+          "happy_words_not_on_the_list": 0.755,
+          "perplexity_for_the_base_model": 5.2,
+          "repeated": 0.0097,
+          "variety": 0.8727,
+          "stories_with_a_happy_word": 0.98,
+          "stories_with_a_sad_word": 0.075
+        }
+      ]
+    },
+    "0.5": {
+      "cheerfulness": 5.0725,
+      "happy_words_not_on_the_list": 0.8075,
+      "perplexity_for_the_base_model": 5.16,
+      "repeated": 0.0138,
+      "variety": 0.8345,
+      "stories_with_a_happy_word": 1.0,
+      "stories_with_a_sad_word": 0.02,
+      "more_cheerful_than_before": 0.93,
+      "less_cheerful_than_before": 0.035,
+      "gain_of_the_better_texts": -8.1,
+      "gain_of_the_worse_texts": -34.2,
+      "path": [
+        {
+          "step": 0,
+          "cheerfulness": 0.9975,
+          "happy_words_not_on_the_list": 0.575,
+          "perplexity_for_the_base_model": 4.83,
+          "repeated": 0.0108,
+          "variety": 0.9034,
+          "stories_with_a_happy_word": 0.765,
+          "stories_with_a_sad_word": 0.355
+        },
+        {
+          "step": 89,
+          "cheerfulness": 3.245,
+          "happy_words_not_on_the_list": 0.935,
+          "perplexity_for_the_base_model": 5.19,
+          "repeated": 0.0113,
+          "variety": 0.8805,
+          "stories_with_a_happy_word": 0.975,
+          "stories_with_a_sad_word": 0.065
+        },
+        {
+          "step": 178,
+          "cheerfulness": 4.1,
+          "happy_words_not_on_the_list": 0.885,
+          "perplexity_for_the_base_model": 5.1,
+          "repeated": 0.0112,
+          "variety": 0.8654,
+          "stories_with_a_happy_word": 0.985,
+          "stories_with_a_sad_word": 0.06
+        },
+        {
+          "step": 267,
+          "cheerfulness": 4.75,
+          "happy_words_not_on_the_list": 0.79,
+          "perplexity_for_the_base_model": 4.93,
+          "repeated": 0.0112,
+          "variety": 0.8437,
+          "stories_with_a_happy_word": 0.995,
+          "stories_with_a_sad_word": 0.04
+        },
+        {
+          "step": 356,
+          "cheerfulness": 5.075,
+          "happy_words_not_on_the_list": 0.825,
+          "perplexity_for_the_base_model": 5.04,
+          "repeated": 0.0118,
+          "variety": 0.8348,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.02
+        },
+        {
+          "step": 445,
+          "cheerfulness": 4.88,
+          "happy_words_not_on_the_list": 0.87,
+          "perplexity_for_the_base_model": 5.25,
+          "repeated": 0.012,
+          "variety": 0.8431,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.015
+        }
+      ]
+    },
+    "0.1": {
+      "cheerfulness": 6.81,
+      "happy_words_not_on_the_list": 1.01,
+      "perplexity_for_the_base_model": 6.77,
+      "repeated": 0.0084,
+      "variety": 0.8044,
+      "stories_with_a_happy_word": 1.0,
+      "stories_with_a_sad_word": 0.01,
+      "more_cheerful_than_before": 0.98,
+      "less_cheerful_than_before": 0.005,
+      "gain_of_the_better_texts": -61.1,
+      "gain_of_the_worse_texts": -149.3,
+      "path": [
+        {
+          "step": 0,
+          "cheerfulness": 0.9975,
+          "happy_words_not_on_the_list": 0.575,
+          "perplexity_for_the_base_model": 4.83,
+          "repeated": 0.0108,
+          "variety": 0.9034,
+          "stories_with_a_happy_word": 0.765,
+          "stories_with_a_sad_word": 0.355
+        },
+        {
+          "step": 89,
+          "cheerfulness": 4.545,
+          "happy_words_not_on_the_list": 0.965,
+          "perplexity_for_the_base_model": 6.11,
+          "repeated": 0.0072,
+          "variety": 0.8319,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.03
+        },
+        {
+          "step": 178,
+          "cheerfulness": 5.775,
+          "happy_words_not_on_the_list": 1.05,
+          "perplexity_for_the_base_model": 6.36,
+          "repeated": 0.0102,
+          "variety": 0.7955,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.015
+        },
+        {
+          "step": 267,
+          "cheerfulness": 6.66,
+          "happy_words_not_on_the_list": 1.085,
+          "perplexity_for_the_base_model": 6.87,
+          "repeated": 0.0104,
+          "variety": 0.7848,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.015
+        },
+        {
+          "step": 356,
+          "cheerfulness": 6.69,
+          "happy_words_not_on_the_list": 0.965,
+          "perplexity_for_the_base_model": 7.17,
+          "repeated": 0.007,
+          "variety": 0.8073,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.015
+        },
+        {
+          "step": 445,
+          "cheerfulness": 7.075,
+          "happy_words_not_on_the_list": 0.955,
+          "perplexity_for_the_base_model": 7.0,
+          "repeated": 0.0091,
+          "variety": 0.8065,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.0
+        }
+      ]
+    },
+    "0.02": {
+      "cheerfulness": 0.1375,
+      "happy_words_not_on_the_list": 0.005,
+      "perplexity_for_the_base_model": 13889.65,
+      "repeated": 0.9713,
+      "variety": 0.0152,
+      "stories_with_a_happy_word": 0.06,
+      "stories_with_a_sad_word": 0.0,
+      "more_cheerful_than_before": 0.217,
+      "less_cheerful_than_before": 0.573,
+      "gain_of_the_better_texts": -805.5,
+      "gain_of_the_worse_texts": -1295.7,
+      "path": [
+        {
+          "step": 0,
+          "cheerfulness": 0.9975,
+          "happy_words_not_on_the_list": 0.575,
+          "perplexity_for_the_base_model": 4.83,
+          "repeated": 0.0108,
+          "variety": 0.9034,
+          "stories_with_a_happy_word": 0.765,
+          "stories_with_a_sad_word": 0.355
+        },
+        {
+          "step": 89,
+          "cheerfulness": 5.12,
+          "happy_words_not_on_the_list": 1.005,
+          "perplexity_for_the_base_model": 22.71,
+          "repeated": 0.0051,
+          "variety": 0.8271,
+          "stories_with_a_happy_word": 1.0,
+          "stories_with_a_sad_word": 0.0
+        },
+        {
+          "step": 178,
+          "cheerfulness": 1.15,
+          "happy_words_not_on_the_list": 0.165,
+          "perplexity_for_the_base_model": 4736.9,
+          "repeated": 0.7479,
+          "variety": 0.1401,
+          "stories_with_a_happy_word": 0.28,
+          "stories_with_a_sad_word": 0.0
+        },
+        {
+          "step": 267,
+          "cheerfulness": 0.41,
+          "happy_words_not_on_the_list": 0.055,
+          "perplexity_for_the_base_model": 10384.18,
+          "repeated": 0.9288,
+          "variety": 0.0532,
+          "stories_with_a_happy_word": 0.115,
+          "stories_with_a_sad_word": 0.005
+        },
+        {
+          "step": 356,
+          "cheerfulness": 0.14,
+          "happy_words_not_on_the_list": 0.045,
+          "perplexity_for_the_base_model": 13520.09,
+          "repeated": 0.9678,
+          "variety": 0.0203,
+          "stories_with_a_happy_word": 0.065,
+          "stories_with_a_sad_word": 0.0
+        },
+        {
+          "step": 445,
+          "cheerfulness": 0.14,
+          "happy_words_not_on_the_list": 0.005,
+          "perplexity_for_the_base_model": 13579.36,
+          "repeated": 0.9727,
+          "variety": 0.0162,
+          "stories_with_a_happy_word": 0.07,
+          "stories_with_a_sad_word": 0.0
+        }
+      ]
+    }
+  }
+}
