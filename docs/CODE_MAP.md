@@ -35,7 +35,7 @@ A small GPT that writes one piece at a time.
 | [`class GPT`](../src/preference/model.py#L52) | The whole model: a word table, a stack of blocks and a score for every piece | Gives a score to every possible next piece | `load_base` in train.py, `main` in base.py |
 | [`.__init__()`](../src/preference/model.py#L53) | Stacks the blocks and creates the word table | The word table is used at both ends | runs when you create one |
 | [`.forward()`](../src/preference/model.py#L62) | Turns piece numbers into scores | Used for training and for writing | runs when you call the object, as in `x(...)` |
-| [`.new_caches()`](../src/preference/model.py#L68) | Makes an empty cache for each block | Lets writing skip work that is already done | any code that has one |
+| [`.new_caches()`](../src/preference/model.py#L68) | Makes an empty cache for each block | Lets writing skip work that is already done | `write` in pairs.py |
 
 ## tokenizer.py
 
@@ -46,12 +46,12 @@ Splits text into word pieces with byte-pair encoding.
 | [`class BPETokenizer`](../src/preference/tokenizer.py#L10) | Holds the learned merges and the vocabulary | Works on bytes, so any text can be encoded | `tokenizer` in base.py |
 | [`.__init__()`](../src/preference/tokenizer.py#L11) | Builds the vocabulary from a list of merges | The merges are all that needs saving | runs when you create one |
 | [`.__len__()`](../src/preference/tokenizer.py#L19) | Says how many pieces there are | The model needs to know this | runs for `len(x)` |
-| [`.train()`](../src/preference/tokenizer.py#L23) | Joins the most common pair again and again | Learns useful pieces from the training text | any code that has one |
+| [`.train()`](../src/preference/tokenizer.py#L23) | Joins the most common pair again and again | Learns useful pieces from the training text | `tokenizer` in base.py |
 | [`._encode_piece()`](../src/preference/tokenizer.py#L52) | Splits one word and remembers the result | Common words are only worked out once | `.encode()` |
-| [`.encode()`](../src/preference/tokenizer.py#L63) | Turns text into piece numbers | The way into the model | any code that has one |
-| [`.decode()`](../src/preference/tokenizer.py#L66) | Turns piece numbers back into readable text | The model answers in numbers, and people need words | any code that has one |
-| [`.save()`](../src/preference/tokenizer.py#L69) | Writes the merges to a file | So that training is only needed once | any code that has one |
-| [`.load()`](../src/preference/tokenizer.py#L74) | Reads the saved merges and rebuilds the tokenizer | Gives exactly the same splits every time, with no new training | any code that has one |
+| [`.encode()`](../src/preference/tokenizer.py#L63) | Turns text into piece numbers | The way into the model | `as_ids` in base.py, `beginnings` in train.py |
+| [`.decode()`](../src/preference/tokenizer.py#L66) | Turns piece numbers back into readable text | The model answers in numbers, and people need words | `make_pairs` in pairs.py, `judge` in train.py, `main` in train.py |
+| [`.save()`](../src/preference/tokenizer.py#L69) | Writes the merges to a file | So that training is only needed once | `tokenizer` in base.py |
+| [`.load()`](../src/preference/tokenizer.py#L74) | Reads the saved merges and rebuilds the tokenizer | Gives exactly the same splits every time, with no new training | `tokenizer` in base.py |
 | [`_merge()`](../src/preference/tokenizer.py#L79) | Joins one pair wherever it appears | Used for training and for encoding | `BPETokenizer._encode_piece`, `BPETokenizer.train` |
 
 ## base.py
