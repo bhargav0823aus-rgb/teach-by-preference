@@ -1,9 +1,5 @@
 # Teach by Preference
 
-<!-- series -->
-*Project 20 of 20 in my NLP from scratch series. Previous: [Choosing the Next Word](https://github.com/bhargav0823aus-rgb/choosing-the-next-word)*
-<!-- /series -->
-
 How do you teach a language model to write *better*? You cannot give it the right answer, because there is no single right answer. But you can show it two texts and say: **this one, not that one**.
 
 That is how chat assistants learn to be helpful. This project builds one of the simplest ways to do it, **DPO** (direct preference optimisation), from scratch. It teaches a small story-writing model to be more cheerful.
@@ -116,44 +112,3 @@ python -m preference.plots
 - Rafailov et al., *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (2023)
 - Christiano et al., *Deep Reinforcement Learning from Human Preferences* (2017), and Ouyang et al., *Training Language Models to Follow Instructions with Human Feedback* (2022), for the approach that DPO simplifies
 - [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), Eldan and Li (2023), CDLA-Sharing 1.0
-
-<!-- series -->
-## The whole series
-
-<details>
-<summary>All 20 projects</summary>
-
-**Text basics**
-
-1. [Cleaning Messy Text](https://github.com/bhargav0823aus-rgb/cleaning-messy-text): tokeniser, sentence splitter, stemmer
-2. [Three Ways to Split Words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words): BPE, WordPiece, Unigram
-3. [Build a Search Engine](https://github.com/bhargav0823aus-rgb/build-a-search-engine): inverted index, TF-IDF, BM25
-4. [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling): edit distance, noisy channel
-5. [Predict the Next Word](https://github.com/bhargav0823aus-rgb/predict-the-next-word): n-grams, Kneser-Ney
-
-**Classic machine learning**
-
-6. [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam): Naive Bayes
-7. [Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review): logistic regression
-8. [Name That Word Type](https://github.com/bhargav0823aus-rgb/name-that-word-type): hidden Markov model, Viterbi
-9. [Find the Names](https://github.com/bhargav0823aus-rgb/find-the-names): conditional random field
-10. [How Sentences Fit Together](https://github.com/bhargav0823aus-rgb/how-sentences-fit-together): dependency parser
-11. [What Is This About?](https://github.com/bhargav0823aus-rgb/what-is-this-about): LDA topic model
-12. [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version): TextRank, ROUGE
-
-**Neural networks**
-
-13. [Tiny Autograd](https://github.com/bhargav0823aus-rgb/tiny-autograd): automatic differentiation
-14. [Networks With Memory](https://github.com/bhargav0823aus-rgb/networks-with-memory): RNN, GRU, LSTM
-15. [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters): convolutional network
-16. [Translate With Attention](https://github.com/bhargav0823aus-rgb/translate-with-attention): seq2seq with attention, BLEU
-
-**Modern language models**
-
-17. [BERT in Miniature](https://github.com/bhargav0823aus-rgb/bert-in-miniature): masked language model
-18. [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less): LoRA
-19. [Choosing the Next Word](https://github.com/bhargav0823aus-rgb/choosing-the-next-word): beam search, top-p, speculative decoding
-20. **Teach by Preference**: DPO (you are here)
-
-</details>
-<!-- /series -->
