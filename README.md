@@ -8,6 +8,22 @@ That is how chat assistants learn to be helpful. This project builds one of the 
 
 > **The preference here is a simple rule that I wrote, not the opinion of real people.** It counts happy words and subtracts sad ones. That makes it easy to measure, and also easy to fool, as you will see.
 
+## Where this is used
+
+A language model that has only read text can continue it. It does not know that it should be polite, answer the question, or refuse to help with something dangerous. This last step is taught with preferences. People see two answers to the same question and choose the better one, many thousands of times.
+
+At first, this was done with a method called RLHF (*reinforcement learning from human feedback*). It made ChatGPT possible, but it is complicated and easily gets out of balance. DPO was published in 2023, and it reaches the same goal with one line of mathematics. Since then, many open models have been trained with it, or with one of its relatives.
+
+### The words used on this page
+
+| Term | Meaning |
+|---|---|
+| Pair | two texts with the same beginning, of which one is better |
+| Reference | the frozen copy of the starting model |
+| Gain | how much more likely a text has become, compared with the reference |
+| Gap (margin) | the gain of the better text minus the gain of the worse one |
+| beta | how strictly the model has to stay close to the reference |
+
 ## A worked example
 
 The model continues the same beginning four times. The rule scores each version:
@@ -20,6 +36,12 @@ The model continues the same beginning four times. The rule scores each version:
 | "He **cried** because he was **sad** and **alone**." | 0 | 3 | **−3** |
 
 The best and the worst become a pair. If all four are about equally cheerful, there is nothing to learn, so the story is skipped. In real systems, people (or another model) make this choice.
+
+### How likely is a text?
+
+DPO works with the chance of a whole text. The model writes one piece at a time, so the chance of the text is the product of the chances of its pieces. If three pieces had 0.5, 0.2 and 0.1, the text has 0.5 × 0.2 × 0.1 = 0.01.
+
+With 100 pieces, such a number becomes far too small to handle. So the code adds logarithms: −0.69 − 1.61 − 2.30 = **−4.6**. A text of 100 pieces is often somewhere around −160, and a gain of 1 means that it has become 2.7 times as likely.
 
 ## How DPO works
 
@@ -37,6 +59,29 @@ This is the whole method, in [dpo.py](src/preference/dpo.py). Each value is the 
 **What does beta do?** It sets the length of the leash. A large beta is satisfied by a small margin, so the model stays close to where it started. A small beta keeps pulling.
 
 **Why is it so popular?** The older method first trains a second model to predict what people like, and then lets the first one chase its praise with reinforcement learning. DPO needs neither. It reads the preference directly from how much each text has gained.
+
+### How long is the leash?
+
+![How quickly each beta is satisfied](images/leash.png)
+
+The loss starts at 0.69 and falls as the gap between the better and the worse text grows. (The scale at the bottom grows by factors of ten.) Each curve shows how large the gap has to be until the model is left in peace:
+
+| beta | Gap needed for a loss of 0.01 | Gap that was reached on average |
+|---|---|---|
+| 5 | 0.9 | 13.7 |
+| 0.5 | 9.2 | 26.1 |
+| 0.1 | 46 | 88.2 |
+| 0.02 | 230 | 490.2 |
+
+A gap of 230 means that the better text has become e²³⁰ times as likely as the worse one, compared with the start. No sensible change of style needs that. The only way to get there is to damage the model.
+
+### From one beginning to a finished lesson
+
+1. **Write.** The starting model continues 4,000 story beginnings, four times each ([pairs.py](src/preference/pairs.py)).
+2. **Judge.** The rule gives each version a score. The best and the worst become a pair, if they are at least two points apart. 3,582 pairs are left.
+3. **Look up the reference.** The frozen model works out how likely it finds each of these texts. It never changes, so this is done once.
+4. **Learn.** The copy goes through all pairs twice, 16 at a time, and widens the gap a little with each step ([train.py](src/preference/train.py)).
+5. **Test.** Both models continue 400 new beginnings with the same random numbers, so that the stories can be compared one by one.
 
 ## What changed
 
@@ -99,6 +144,18 @@ python -m preference.base         # trains the story writer, 8 minutes on a lapt
 python -m preference.train        # makes the pairs and trains four times, 7 minutes
 python -m preference.plots
 ```
+
+## Questions you might ask
+
+**Why not simply train on the good stories?** That works too, but it only shows the model what to do. With pairs, it also learns what to avoid, and it sees both versions of the *same* story. So it learns what makes the difference, and not only what good stories have in common.
+
+**Where does the frozen copy come in?** Without it, the model could reach any gap it likes and forget how to write. The reference turns the question from "how likely is this text?" into "how much has it changed?".
+
+**Which beta should you use?** Common values in published work are between 0.1 and 0.5. In this test, 0.5 was a good balance. The best value depends on the model, the length of the texts and the size of the steps, so it has to be tried out.
+
+**What does this say about chatbots?** Their preferences come from people, but the principle is the same, and so is the risk. If people tend to prefer long or flattering answers, the model learns to be long and flattering.
+
+**What would come next?** Real preferences from real readers, and a model that is large enough to tell a sensible story in the first place.
 
 ## Limits
 
